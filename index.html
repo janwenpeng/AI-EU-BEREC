@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 歐盟 BEREC 電信業管理制度發展互動解析平台</title>
+  <style>
+    :root {
+      --bg-app: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #f8fafc;
+      --bg-sidebar: #0f172a;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #94a3b8;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --primary-text: #1e40af;
+      --accent: #0ea5e9;
+      --eu-gold: #eab308;
+      --eu-blue: #003399;
+      --success: #059669;
+      --success-soft: #d1fae5;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+      --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0b1120;
+      --bg-surface: #111827;
+      --bg-surface-alt: #1e293b;
+      --bg-sidebar: #060a14;
+      --text-main: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-light: #64748b;
+      --border: #1f2937;
+      --primary: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --primary-text: #93c5fd;
+      --success-soft: rgba(5, 150, 105, 0.18);
+      --warning-soft: rgba(217, 119, 6, 0.18);
+      --purple-soft: rgba(124, 58, 237, 0.2);
+      --rose-soft: rgba(225, 29, 72, 0.18);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", Roboto, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.65;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: 310px;
+      background: var(--bg-sidebar);
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 50;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar-header {
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(135deg, #003399 0%, #0f172a 100%);
+    }
+
+    .eu-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fde047;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .sidebar-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.35;
+    }
+
+    .sidebar-sub {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px 24px;
+    }
+
+    .sidebar-nav::-webkit-scrollbar {
+      width: 5px;
+    }
+    .sidebar-nav::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+    }
+
+    .nav-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      padding: 10px 10px 6px;
+    }
+
+    .nav-l1-item {
+      margin-bottom: 6px;
+    }
+
+    .nav-l1-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: #e2e8f0;
+      padding: 9px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .nav-l1-btn:hover,
+    .nav-l1-btn.active {
+      background: rgba(59, 130, 246, 0.18);
+      color: #ffffff;
+    }
+
+    .nav-l2-list {
+      padding-left: 22px;
+      margin-top: 3px;
+      border-left: 1px dashed rgba(255, 255, 255, 0.15);
+      margin-left: 16px;
+    }
+
+    .nav-l2-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      padding: 5px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: var(--transition);
+      display: block;
+    }
+
+    .nav-l2-btn:hover {
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Main Content Area */
+    .main-wrapper {
+      flex: 1;
+      margin-left: 310px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 440px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 36px 9px 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-alt);
+      color: var(--text-main);
+      font-size: 13.5px;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-light);
+      cursor: pointer;
+      font-size: 14px;
+      display: none;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .btn:hover {
+      background: var(--bg-surface-alt);
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      background: var(--primary);
+    }
+
+    /* Container */
+    .container {
+      padding: 24px 28px 60px;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Hero / Summary Dashboard */
+    .hero-card {
+      background: linear-gradient(125deg, #003399 0%, #1d4ed8 55%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "★ ★ ★";
+      position: absolute;
+      right: 26px;
+      top: 20px;
+      font-size: 20px;
+      letter-spacing: 6px;
+      color: rgba(253, 224, 71, 0.45);
+    }
+
+    .hero-card h1 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-card p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 860px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-box {
+      background: rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fde047;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 2px;
+    }
+
+    /* Main View Tabs */
+    .view-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-surface);
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      background: var(--bg-surface);
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .pill-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-alt);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .pill.active {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    /* Hierarchy Styling: Level 1, Level 2, Level 3 */
+    .pillar-section {
+      margin-bottom: 26px;
+      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .l1-header {
+      padding: 18px 22px;
+      background: var(--bg-surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .l1-title-wrap {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .l1-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .level-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .tag-l1 { background: #1d4ed8; color: #fff; }
+    .tag-l2 { background: var(--purple-soft); color: var(--purple); }
+    .tag-l3 { background: var(--success-soft); color: var(--success); }
+
+    .l1-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .l1-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .l1-body {
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .l1-body.collapsed {
+      display: none;
+    }
+
+    /* Level 2 Card */
+    .l2-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--purple);
+      border-radius: 10px;
+      background: var(--bg-surface);
+      overflow: hidden;
+    }
+
+    .l2-header {
+      padding: 14px 18px;
+      background: var(--bg-surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .l2-header:hover {
+      background: var(--primary-soft);
+    }
+
+    .l2-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .l2-summary {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .l2-children {
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .l2-children.collapsed {
+      display: none;
+    }
+
+    /* Level 3 Item */
+    .l3-item {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 14px 16px;
+      background: var(--bg-surface);
+      transition: var(--transition);
+    }
+
+    .l3-item:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .l3-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .l3-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .l3-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge-doc { background: var(--primary-soft); color: var(--primary-text); }
+    .badge-date { background: var(--warning-soft); color: var(--warning); }
+    .badge-law { background: var(--rose-soft); color: var(--rose); }
+
+    .l3-content {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .l3-impact {
+      background: var(--bg-surface-alt);
+      border-left: 3px solid var(--success);
+      padding: 8px 12px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12.8px;
+      color: var(--text-main);
+    }
+
+    .l3-impact strong {
+      color: var(--success);
+    }
+
+    .chevron {
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .rotated {
+      transform: rotate(180deg);
+    }
+
+    /* Matrix View */
+    .matrix-table-wrap {
+      overflow-x: auto;
+      background: var(--bg-surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    table.matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 820px;
+    }
+
+    table.matrix-table th,
+    table.matrix-table td {
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.matrix-table th {
+      background: var(--bg-surface-alt);
+      font-weight: 700;
+      color: var(--text-main);
+      position: sticky;
+      top: 0;
+    }
+
+    table.matrix-table tr:hover td {
+      background: var(--bg-surface-alt);
+    }
+
+    .jump-link {
+      color: var(--primary);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      font-size: 12.5px;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    /* Timeline View */
+    .timeline-wrap {
+      position: relative;
+      padding-left: 28px;
+      margin-top: 10px;
+    }
+
+    .timeline-wrap::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 6px;
+      bottom: 6px;
+      width: 3px;
+      background: var(--border);
+      border-radius: 3px;
+    }
+
+    .timeline-card {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .timeline-card:hover {
+      border-color: var(--primary);
+      transform: translateX(3px);
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -25px;
+      top: 19px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid var(--bg-app);
+    }
+
+    .timeline-date {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    .timeline-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .timeline-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
+    }
+
+    mark {
+      background: #fef08a;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .main-wrapper {
+        margin-left: 0;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .container {
+        padding: 18px 16px 50px;
+      }
+      .topbar {
+        padding: 12px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="eu-badge">🇪🇺 EU BEREC 2026</div>
+      <div class="sidebar-title">歐盟電信監理制度發展總覽</div>
+      <div class="sidebar-sub">Strategy 2026–2030 &amp; 跨數位法制治理</div>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav">
+      <!-- Rendered dynamically -->
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="開啟目錄">☰</button>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="搜尋關鍵字（如 AI Act、DMA、DSA、DNA、5G 切片、Data Act...）" />
+          <button class="clear-search" id="clearSearch" title="清除搜尋">✕</button>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn" id="expandAllBtn">＋ 全部展開</button>
+        <button class="btn" id="collapseAllBtn">－ 全部收合</button>
+        <button class="btn" id="themeToggleBtn">🌙 深色模式</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Hero Dashboard -->
+      <section class="hero-card">
+        <h1>2026 年歐盟 BEREC 電信業管理制度發展互動報告</h1>
+        <p>
+          2026 年標誌著歐盟電子通訊監管機關集團（BEREC）正式啟動《2026–2030 年策略》之新週期。面對《數位網路法》（DNA）重大立法提案、以及《AI Act》、《DMA》、《DSA》、《Data Act》等跨領域數位法規全面進入執法與協調期，本平台以「三層架構」系統化解析歐盟電信業之監管轉型。
+        </p>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-val">5 大核心維度</div>
+            <div class="kpi-label">第一層：策略與跨域監理支柱</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val">13 項專題架構</div>
+            <div class="kpi-label">第二層：法規與技術議題模組</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val">30 項細部機制</div>
+            <div class="kpi-label">第三層：BoR(26) 文件與業者影響</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val">4 次全會 (66th–69th)</div>
+            <div class="kpi-label">2026 主席：Marko Mišmaš (AKOS)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View Tabs -->
+      <div class="view-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="hierarchy">📑 三層目錄深度解析</button>
+        <button class="tab-btn" data-tab="matrix">⚖️ 跨法規互動矩陣 (AI / DSA / DMA / DNA)</button>
+        <button class="tab-btn" data-tab="timeline">🗓️ 2026 年度監理時間軸</button>
+      </div>
+
+      <!-- Tab 1: Hierarchy View -->
+      <section id="tab-hierarchy">
+        <div class="filter-bar">
+          <div class="pill-group" id="lawFilterPills">
+            <span class="filter-label">快速篩選法規標籤：</span>
+            <button class="pill active" data-filter="ALL">全部顯示</button>
+            <button class="pill" data-filter="AI Act">AI Act / 生成式AI</button>
+            <button class="pill" data-filter="DMA">DMA 數位市場法</button>
+            <button class="pill" data-filter="DSA">DSA 數位服務法</button>
+            <button class="pill" data-filter="Data Act">Data Act / 數位綜合法</button>
+            <button class="pill" data-filter="DNA">DNA 數位網路法</button>
+            <button class="pill" data-filter="OIR">開放網路 / 5G切片</button>
+            <button class="pill" data-filter="Security">資安 / 打詐</button>
+            <button class="pill" data-filter="EndUser">終端用戶 / 漫遊</button>
+          </div>
+          <div id="resultCounter" style="font-size: 12.5px; color: var(--text-muted); font-weight: 600;"></div>
+        </div>
+
+        <div id="hierarchyContainer"></div>
+        <div id="emptyState" class="empty-state hidden">
+          <div style="font-size: 28px; margin-bottom: 8px;">🔎</div>
+          <h3>找不到符合條件的監理條目</h3>
+          <p style="font-size: 13.5px; margin-top: 4px;">請嘗試更換關鍵字或重設法規篩選條件。</p>
+        </div>
+      </section>
+
+      <!-- Tab 2: Matrix View -->
+      <section id="tab-matrix" class="hidden">
+        <div class="matrix-table-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th style="width: 17%;">歐盟法規 / 框架</th>
+                <th style="width: 18%;">主要監管對象</th>
+                <th style="width: 26%;">2026 年關鍵制度發展</th>
+                <th style="width: 22%;">BEREC 角色與 2026 代表文件</th>
+                <th style="width: 17%;">對電信業核心影響</th>
+              </tr>
+            </thead>
+            <tbody id="matrixBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tab 3: Timeline View -->
+      <section id="tab-timeline" class="hidden">
+        <div class="filter-bar">
+          <div class="pill-group" id="timelineFilterPills">
+            <span class="filter-label">期間篩選：</span>
+            <button class="pill active" data-q="ALL">2026 全年 + 2027 銜接</button>
+            <button class="pill" data-q="Q1">Q1 (1–3月)</button>
+            <button class="pill" data-q="Q2">Q2 (4–6月)</button>
+            <button class="pill" data-q="Q3">Q3 (7–9月)</button>
+            <button class="pill" data-q="Q4">Q4 (10–12月)</button>
+            <button class="pill" data-q="2027">2027 Q1 銜接</button>
+          </div>
+        </div>
+        <div class="timeline-wrap" id="timelineContainer"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================
+    // 完整 3 層架構資料（第一層 -> 第二層 -> 第三層）
+    // =========================================================
+    const REGULATORY_PILLARS = [
+      {
+        id: "p1",
+        number: "1",
+        icon: "🤖",
+        title: "跨領域數位法制協同與平台治理（AI Act、DMA、DSA、Data Act）",
+        summary: "隨著歐盟數位平台與 AI 立法於 2026 年陸續進入實質執法期，BEREC 將電信監理視角延伸至生成式 AI 入口治理、雲端服務轉換協調與跨機關執法對話。",
+        children: [
+          {
+            id: "p1-1",
+            number: "1.1",
+            tag: "AI Act",
+            title: "《人工智慧法》（AI Act）與生成式 AI 的電信及網路開放性監理",
+            summary: "評估生成式 AI 如何重塑網際網路資訊取得結構、網路流量模式與環境永續足跡。",
+            children: [
+              {
+                id: "p1-1-1",
+                number: "1.1.1",
+                title: "生成式 AI 對網際網路開放性之衝擊評估報告草案",
+                docRef: "BoR (26) 141",
+                date: "2026-10-01",
+                badges: ["AI Act", "OIR", "DSA", "DMA"],
+                content: "BEREC 於第 68 次全會通過草案並展開公眾諮詢（11 月 16 日截止）。報告指出，生成式 AI、AI 瀏覽器及 AI Agents 正成為用戶存取網路資訊與服務的「新閘道」，雖降低搜尋成本，但來源選擇與排序缺乏透明度，不僅分流原始新聞與內容網站流量、削弱內容創作者經濟誘因，更因算力與平台垂直整合而強化少數大型科技業者之集中優勢。",
+                telecomImpact: "釐清網路開放性（Internet Openness）在新世代 AI 生態中的定義；業界（如 GSMA/Connect Europe）亦透過諮詢呼籲不得將 AI 介面審查責任轉嫁給僅負責傳輸的電信網路業者，並關注 AI 爬蟲流量對網路負載之影響。"
+              },
+              {
+                id: "p1-1-2",
+                number: "1.1.2",
+                title: "《AI Act》第 50 條透明度義務生效與跨法規執法協調",
+                docRef: "Reg. (EU) 2024/1689 Art. 50",
+                date: "2026-08-02",
+                badges: ["AI Act", "DSA", "DMA"],
+                content: "《AI Act》第 50 條關於 AI 系統互動與生成內容標示之透明度義務於 2026 年 8 月 2 日正式適用，同時歐盟推動「AI 綜合法案」（AI Omnibus）簡化審議。BEREC 分析指出，生成式 AI 帶來的透明度、著作權與市場封鎖問題無法靠單一法規解決，亟需強化 AI Act、DMA、DSA 與 Data Act 主管機關間的實質執法協作與系統互通性。",
+                telecomImpact: "電信業者若於客服、網路維運自動化或加值服務導入生成式 AI，須遵循第 50 條揭露義務；同時各國電信監理機關（NRAs）本身亦導入 AI 輔助市場監測與頻譜管理。"
+              },
+              {
+                id: "p1-1-3",
+                number: "1.1.3",
+                title: "永續 AI 與綠色數位基礎設施：AI 環境足跡盤點草案",
+                docRef: "69th Plenary Draft Report",
+                date: "2026-12-08",
+                badges: ["AI Act", "Sustainability"],
+                content: "BEREC 於第 69 次全會通過《永續 AI 促進更綠色數位基礎設施：理解 AI 在電信與 ICT 部門之環境影響》報告草案並啟動公開諮詢（至 2027 年 1 月底）。報告針對 AI 算力擴張對資料中心與電信網路造成的電力消耗、溫室氣體、水資源與硬體全生命週期衝擊進行實證盤點，並指出目前《AI Act》第 53/95 條雖觸及環境揭露，仍缺乏一致性與可比性之資料標準。",
+                telecomImpact: "為未來制定電信與 ICT 部門 AI 節能指標、資料中心與網路基礎設施永續申報標準提供法制依據，並為 2027 年「AI 超級工廠（AI Gigafactories）連線需求」研議奠基。"
+              }
+            ]
+          },
+          {
+            id: "p1-2",
+            number: "1.2",
+            tag: "DMA",
+            title: "《數位市場法》（DMA）守門人互通性與首次檢討協作",
+            summary: "透過 DMA 高階工作小組（HLG）協助執委會落實通訊互通與生態系公平競爭。",
+            children: [
+              {
+                id: "p1-2-1",
+                number: "1.2.1",
+                title: "首次 DMA 法規檢討與 BEREC 高階工作小組（HLG）運作",
+                docRef: "EC DMA Review / HLG",
+                date: "2026-04-28",
+                badges: ["DMA"],
+                content: "歐盟執委會於 2026 年 4 月 28 日發布《數位市場法》首次檢討報告，認為核心架構運作良好但需鎖定 AI 與雲端新興挑戰。BEREC 持續以核心成員身分參與 DMA 高階工作小組（HLG）及子工作組會議，針對與電信監理密切相關的「非以號碼為基礎之人際通訊服務（NI-ICS）」第 7 條互通性參考要約（Reference Offers）及守門人資料集中問題提供專業意見。",
+                telecomImpact: "促進 OTT 即時通訊平台與傳統電信簡訊/語音服務間的互聯互通，防止大型守門人平台透過封閉通訊生態排擠電信業者服務。"
+              },
+              {
+                id: "p1-2-2",
+                number: "1.2.2",
+                title: "作業系統 AI 介面開放裁決與雲端守門人指定評估",
+                docRef: "EC Art. 8(2) Decision",
+                date: "2026-07-16",
+                badges: ["DMA", "AI Act", "Data Act"],
+                content: "執委會於 2026 年 1 月啟動程序並於 7 月 16 日對 Google 作成第 8(2) 條具體規格裁決，要求開放 Android 作業系統 11 項與 AI 服務相關功能的免費有效互通性；同年執委會亦初步認定 AWS 與 Azure 具評估為雲端守門人之考量。BEREC 數位市場工作組（DM WG）持續追蹤守門人條款對電信邊緣運算與終端創新之連動效應。",
+                telecomImpact: "電信業者開發自有 AI 助理、智慧終端應用或邊緣雲服務時，可依 DMA 取得更公平的行動作業系統與硬體底層存取權限。"
+              }
+            ]
+          },
+          {
+            id: "p1-3",
+            number: "1.3",
+            tag: "DSA",
+            title: "《數位服務法》（DSA）系統性風險緩解與監理介面分工",
+            summary: "釐清超大型平台內容治理、資訊多元性風險與電信傳輸中立監理之邊界。",
+            children: [
+              {
+                id: "p1-3-1",
+                number: "1.3.1",
+                title: "VLOP/VLOSE 系統性風險義務與資訊取得多元性評估",
+                docRef: "BoR (26) 141 / DSA Art. 34-35",
+                date: "2026-10-07",
+                badges: ["DSA", "AI Act"],
+                content: "2026 年歐盟大幅強化 DSA 執法力道（包含 12 月針對演算法成癮設計開出創紀錄罰款）。BEREC 在 10 月生成式 AI 報告中分析，當超大型線上平台（VLOPs）與搜尋引擎（VLOSEs）深度整合生成式 AI 時，必須嚴格適用 DSA 第 34 與 35 條之系統性風險評估與緩解義務，以防範資訊獲取單一化及對言論與媒體多元性之負面衝擊。",
+                telecomImpact: "強化數位內容生態系問責，避免線上平台將不實資訊或演算法偏差之治理壓力不當外溢至單純提供網路接取的中立電信管道（Mere Conduit）。"
+              },
+              {
+                id: "p1-3-2",
+                number: "1.3.2",
+                title: "數位服務協調員（DSCs）與國家電信監理機關（NRAs）協作機制",
+                docRef: "EBDS / NRAs Cooperation",
+                date: "2026-06-01",
+                badges: ["DSA"],
+                content: "部分 BEREC 成員國監理機關同時兼任該國 DSA 下的「數位服務協調員（DSC）」。2026 年 BEREC 持續透過歐洲數位服務委員會（EBDS）與跨機關交流，確保電信端用戶保護、非法內容下架令與歐盟《開放網際網路規則》之間保持法規一致性，避免各國產生相互矛盾的網路封鎖或過濾要求。",
+                telecomImpact: "降低跨國電信集團在多國合規時遭遇「電信法規」與「平台內容法規」雙重執法標準衝突之風險。"
+              }
+            ]
+          },
+          {
+            id: "p1-4",
+            number: "1.4",
+            tag: "Data Act",
+            title: "《資料法》（Data Act）與《數位綜合法案》（Digital Omnibus）雲端監理新職權",
+            summary: "BEREC 積極爭取並預計獲賦予歐盟雲端與邊緣服務轉換及互通性之正式協調角色。",
+            children: [
+              {
+                id: "p1-4-1",
+                number: "1.4.1",
+                title: "對歐盟《數位適足性檢查》與《數位綜合法案》之官方回應",
+                docRef: "BoR (26) 23_1 & 23_2",
+                date: "2026-03-10",
+                badges: ["Data Act"],
+                content: "因應執委會推動簡化歐洲資料法規架構的「數位綜合法案」（Digital Omnibus），BEREC 於 2026 年 3 月發布兩份關鍵意見書，聚焦《資料法》下雲端運算相關條文，呼籲建立跨部會統一解釋準則、整合執法指標並避免各國監管機關重複課予行政負擔。",
+                telecomImpact: "電信業者普遍兼營企業雲端託管、邊緣運算與物聯網（IoT）資料平台，法規簡化與名詞定義一致性可顯著降低多國合規成本。"
+              },
+              {
+                id: "p1-4-2",
+                number: "1.4.2",
+                title: "獲歐盟理事會擬議賦予「雲端轉換與互通性」協調權限",
+                docRef: "Council ST 12535/26 Art. 37(17)",
+                date: "2026-09-03",
+                badges: ["Data Act"],
+                content: "《資料法》自 2025 年 9 月適用後，面臨各國分散執法缺乏統籌之困境。歐盟理事會於 2026 年 9 月公布的《數位綜合法案》折衷文本採納 BEREC 建議，擬修正《資料法》第 37 條，正式賦予 BEREC 協調各國主管機關執行「資料處理服務轉換（Cloud Switching）與互通性」及推廣最佳實務之法定職責。BEREC 亦宣布於 2027 年 1 月 27 日舉辦實務工作坊，緊密銜接 2027 年 1 月 12 日正式生效的「全面禁止雲端轉換費」規定。",
+                telecomImpact: "2027 年起雲端與邊緣服務業者不得向客戶收取資料移出費（Egress Fees）；電信業既須合規調整自身雲端/邊緣合約，亦受惠於多雲互通打破超大規模雲端業者的鎖定效應。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "p2",
+        number: "2",
+        icon: "🌐",
+        title: "核心電信法制大變革：《數位網路法》（DNA）與市場規管重構",
+        summary: "2026 年 1 月歐盟執委會拋出取代 EECC 的《數位網路法》（DNA）提案，引發歐盟電信監理體系二十年來最大規模的法制重塑討論。",
+        children: [
+          {
+            id: "p2-1",
+            number: "2.1",
+            tag: "DNA",
+            title: "《數位網路法》（DNA）立法提案評估與組織定位爭議",
+            summary: "從「歐盟指令」升級為「直接適用規則」，並檢視 BEREC 轉型與單一護照機制。",
+            children: [
+              {
+                id: "p2-1-1",
+                number: "2.1.1",
+                title: "整併五大電信法規為單一《規則》與「單一護照」一般授權",
+                docRef: "EC DNA Proposal",
+                date: "2026-01-21",
+                badges: ["DNA"],
+                content: "執委會於 2026 年 1 月 21 日公布 DNA 提案，擬廢止並整併《歐洲電子通訊法典》（EECC）、《BEREC 規則》、《無線電頻譜政策計畫》、《開放網際網路規則》核心條文及部分《ePrivacy 指令》為單一、直接適用的歐盟規則（Regulation）。提案核心包含建立「單一護照一般授權（Single Passport Authorisation）」，讓業者在單一會員國申報即可跨全歐提供網路與服務，同時研議將相關機構架構調整為數位網路辦公室（ODN）。",
+                telecomImpact: "大幅降低跨國電信與衛星業者在 27 國重複申報與面對碎片化國內轉置法規的障礙，但部分會員國對權力過度上收歐盟中央表達保留。"
+              },
+              {
+                id: "p2-1-2",
+                number: "2.1.2",
+                title: "BEREC 初步評估（BoR (26) 52）與 19 份主題立場文件",
+                docRef: "BoR (26) 52 & 19 Papers",
+                date: "2026-06-10",
+                badges: ["DNA"],
+                content: "BEREC 於 3 月 30 日發表初步評估（BoR (26) 52），並於 6 月密集出版 19 份獨立技術評估主題報告，全面剖析 DNA 草案的適用範圍、治理架構、一般授權、韌性及終端用戶保護。BEREC 支持單一市場與簡化目標，但明確警告：草案廣泛授權執委會採行「執行法（Implementing Acts）」及重疊協調層級，反而製造不必要的複雜度與法律不可預測性，無助於實質簡化。",
+                telecomImpact: "BEREC 的 19 份立場文件成為歐洲議會 ITRE 委員會與歐盟理事會在 2026–2027 年審議修正 DNA 條文的核心技術基準。"
+              }
+            ]
+          },
+          {
+            id: "p2-2",
+            number: "2.2",
+            tag: "DNA",
+            title: "光纖轉型、頻譜單一市場與市場競爭規管（SMP / 國補網路）",
+            summary: "推進銅線退場時程、革新頻譜授權制度，並檢討事前市場規管與批發定價原則。",
+            children: [
+              {
+                id: "p2-2-1",
+                number: "2.2.1",
+                title: "2030–2035 強制銅線退場（Copper Switch-off）機制與配套",
+                docRef: "DNA Copper Transition",
+                date: "2026-05-01",
+                badges: ["DNA"],
+                content: "DNA 提案要求會員國制定強制性國家轉型計畫，於 2030 至 2035 年間分區關閉傳統銅線網路，前提為該區光纖/極高容量網路覆蓋達 95% 以上且能以合理成本提供等效可負擔之零售服務。BEREC 據此於 2026 年舉辦銅線退場遷移研討會，檢視替代批發接取產品設計與消費者權益保障。",
+                telecomImpact: "加速固網業者汰除高能耗、高維護成本的銅線骨幹，但業者須遵守嚴格的覆蓋門檻與批發過渡通知義務。"
+              },
+              {
+                id: "p2-2-2",
+                number: "2.2.2",
+                title: "頻譜無期限授權原則與歐盟級衛星授權之 BEREC 立場",
+                docRef: "BEREC Spectrum Position",
+                date: "2026-06-23",
+                badges: ["DNA"],
+                content: "針對 DNA 提出「頻譜執照原則上無期限（受定期審查約束）」、「使用或共享（Use it or share it）」義務、賦予執委會對各國頻譜拍賣/指配草案之否決權，以及建立歐盟級衛星單一市場授權制度，BEREC 於 2026 年 6 月發布一般頻譜議題與號碼資源立場文件，強調應兼顧國家市場差異與投資可預測性，避免審議程序延宕頻譜釋出。",
+                telecomImpact: "若獲採納，行動網路業者（MNOs）將享有更長期的頻譜投資確定性；低軌衛星通訊業者則有望透過單一歐盟級授權進入各國市場。"
+              },
+              {
+                id: "p2-2-3",
+                number: "2.2.3",
+                title: "SMP 公平合理定價、政府補助網路接取與國際電信實況調查",
+                docRef: "BoR (26) 184 & Reality Check",
+                date: "2026-12-03",
+                badges: ["DNA"],
+                content: "2026 年 10 月第 68 次全會發布《歐洲電信實況調查》（Europe's Telecom Reality Check），實證比較歐盟與美國、南韓、日本、澳洲的連線品質與資費，指出歐盟寬頻與行動資費具高度國際競爭力；同場並就《政府補助網路接取條件》報告草案展開諮詢。12 月第 69 次全會進一步發布《顯著市場地位（SMP）架構下公平合理定價應用報告草案》（BoR (26) 184），探討光纖批發接取定價彈性。",
+                telecomImpact: "為各國 NRA 檢討《相關市場建議書》（Ex-ante 管制）及核定受國家補助之偏鄉光纖網路批發接取條件與價格提供最新指導標準。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "p3",
+        number: "3",
+        icon: "🛡️",
+        title: "網路中立性、新興技術與基礎設施韌性（5G 切片、Web 4.0、資安打詐）",
+        summary: "確保 5G 獨立組網商業創新符合開放網際網路原則，前瞻佈局 Web 4.0 網路需求，並因應地緣風險強化供應鏈資安與防詐協作。",
+        children: [
+          {
+            id: "p3-1",
+            number: "3.1",
+            tag: "OIR",
+            title: "開放網際網路與《5G 網路切片進一步指引》（BoR (26) 84 / 182）",
+            summary: "2026 年最重要網路中立性實務文件，正式於 12 月定稿，為 5G/6G 商業切片提供法律確定性。",
+            children: [
+              {
+                id: "p3-1-1",
+                number: "3.1.1",
+                title: "確立 5G 獨立組網（5G SA）與動態切片之技術中立合規標準",
+                docRef: "BoR (26) 182",
+                date: "2026-12-03",
+                badges: ["OIR"],
+                content: "繼 6 月公布草案（BoR (26) 84）諮詢後，BEREC 於 12 月第 69 次全會正式通過《5G 網路切片進一步指引》（BoR (26) 182），作為《開放網際網路規則（OIR）指引》之正式附件。文件依據技術中立原則，明確定義邏輯網路切分、動態切片與標準化網路 API（如 CAMARA）如何區分「網際網路接取服務（IAS）」與「專屬服務（Specialised Services, SpS）」，並指出該原則同樣適用於 4G、固定網路與未來 6G。",
+                telecomImpact: "電信業者無須事前向 NRA 申請許可即可依指引進行「自我合規評估」，安心推出面向企業專網與關鍵垂直場域的差異化 QoS 切片商品。"
+              },
+              {
+                id: "p3-1-2",
+                number: "3.1.2",
+                title: "七大實務場景分類與「不得削弱一般上網品質」紅線",
+                docRef: "BoR (26) 182 Sec. 4",
+                date: "2026-12-03",
+                badges: ["OIR"],
+                content: "指引詳列 7 大實務案例進行合法性歸類：包含允許用於「體育場直播影像回傳」、「工地遠端起重機/貨運遠端駕駛」、「連網救護車即時醫療影像傳輸」、「鐵路/機場停機坪關鍵資訊傳輸」等專屬服務；但明確禁止以『單一應用程式或特定沉浸式內容訂閱』包裝為專屬服務來規避一般上網中立性義務。",
+                telecomImpact: "明確劃清 B2B 垂直切片商業變現的合法邊界，防止類似早年「零費率（Zero-rating）」爭議重演。"
+              }
+            ]
+          },
+          {
+            id: "p3-2",
+            number: "3.2",
+            tag: "DNA",
+            title: "沉浸式網路（Web 4.0）與千兆基礎設施法（GIA）部署指引",
+            summary: "迎接沉浸式應用對網路架構的挑戰，並協助落地 GIA 實體基礎設施共用規範。",
+            children: [
+              {
+                id: "p3-2-1",
+                number: "3.2.1",
+                title: "《虛擬世界與 Web 4.0 報告》正式通過與網路算力需求盤點",
+                docRef: "BoR (26) 130",
+                date: "2026-10-01",
+                badges: ["DNA", "AI Act"],
+                content: "於 3 月發布草案（BoR (26) 39）諮詢後，BEREC 在 10 月第 68 次全會正式通過終版《虛擬世界與 Web 4.0 報告》（BoR (26) 130）。報告深入剖析沉浸式虛擬世界對網路架構的衝擊，包括超低延遲、高上行/對稱頻寬需求、網路與邊緣運算（Edge Computing）深度融合，以及行動網路開放給第三方開發者之 API 介面發展。",
+                telecomImpact: "協助電信商評估未來 Web 4.0 流量型態轉變，並規劃光纖上行升級與邊緣節點投資布局。"
+              },
+              {
+                id: "p3-2-2",
+                number: "3.2.2",
+                title: "《千兆基礎設施法》（GIA）接取指引與地理測繪 2.0",
+                docRef: "GIA Art. 3(13) & Geo v2.0",
+                date: "2026-06-08",
+                badges: ["DNA"],
+                content: "BEREC 於 2026 年持續支援《千兆基礎設施法》（GIA）全面落地，包含向執委會提交既有實體基礎設施接取指引（第 3(13) 條）之專業貢獻，並於 6 月 8 日正式發布《網路部署地理測繪指引（2.0 版）》，統一各國寬頻覆蓋與部署計畫圖資之精準度與資料格式。",
+                telecomImpact: "簡化光纖與 5G 基地台共用管道、電桿與建築物內實體配線之協調程序，並作為國家補助與銅線退場區域劃定之客觀依據。"
+              }
+            ]
+          },
+          {
+            id: "p3-3",
+            number: "3.3",
+            tag: "Security",
+            title: "網路資安、供應鏈韌性與跨境電信防詐行動",
+            summary: "協調 NIS2、CRA、Cybersecurity Act 2 與 DNA 資安要求，並建立跨國電信詐欺聯防對話。",
+            children: [
+              {
+                id: "p3-3-1",
+                number: "3.3.1",
+                title: "供應鏈安全、高風險供應商汰除與跨資安法規介面協調",
+                docRef: "DNA / CSA2 / CRA / NIS2",
+                date: "2026-09-11",
+                badges: ["Security", "DNA"],
+                content: "2026 年歐盟執委會同步推進《網路安全法修訂案》（CSA 2）、《NIS2》簡化措施及納入 DNA 的電信供應鏈規範（含強制汰除 5G 網路高風險設備供應商、建立歐盟級緊急應變與準備計畫）；同時《網路韌性法》（CRA）之漏洞與事件強制通報義務已於 2026 年 9 月 11 日正式生效。BEREC 持續與 ENISA 及 NIS 合作小組協調，呼籲清晰界定 DNA、NIS2、CER（關鍵實體韌性指令）與 CRA 之權責介面。",
+                telecomImpact: "電信業者面對更嚴格的設備供應鏈合規審查、危機備援義務以及雙重/多重資安事件通報要求，合規管理趨向高度整合。"
+              },
+              {
+                id: "p3-3-2",
+                number: "3.3.2",
+                title: "打擊電信網路詐欺：簡訊釣魚（Smishing）與號碼濫用防制工作坊",
+                docRef: "BEREC Anti-Fraud Workshop",
+                date: "2026-05-21",
+                badges: ["Security", "EndUser"],
+                content: "BEREC 資安與韌性工作小組於 2026 年 5 月 21 日舉辦「打擊詐欺外部利害關係人工作坊」，聯合 ENISA、歐洲刑警組織（Europol）、執委會與各國電信商，針對迅速攀升的簡訊釣魚（Smishing，如偽冒政府/物流連結竊取 OTP）、語音釣魚（Vishing）及跨國號碼濫用（Number Misuse）進行實務盤點與跨境技術阻斷方案研議。",
+                telecomImpact: "推動各國 NRA 強化電信商在發信端標識（Sender ID）驗證、來電號碼溯源及網路端異常簡訊攔截之防詐義務。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "p4",
+        number: "4",
+        icon: "👥",
+        title: "終端用戶賦權、無障礙近用與國際漫遊制度演進",
+        summary: "確保弱勢與身心障礙用戶享有同等通訊權益，檢視品質指標透明度，並擴大「漫遊如在家」歐盟周邊適用範圍。",
+        children: [
+          {
+            id: "p4-1",
+            number: "4.1",
+            tag: "EndUser",
+            title: "無障礙電信近用與服務品質（QoS）參數透明化",
+            summary: "銜接《歐洲無障礙法案》（EAA）全面生效後的實務執法，並更新電信服務品質指標。",
+            children: [
+              {
+                id: "p4-1-1",
+                number: "4.1.1",
+                title: "《確保電子通訊服務無障礙實務報告草案》啟動諮詢",
+                docRef: "69th Plenary Consultation",
+                date: "2026-12-09",
+                badges: ["EndUser"],
+                content: "BEREC 於 12 月第 69 次全會核准此報告草案並展開公開諮詢（至 2027 年 1 月底），盤點《歐洲無障礙法案》（EAA）與 EECC 下要求「身心障礙終端用戶享有等效接取與選擇權」之互補實踐，涵蓋緊急通訊、中繼服務（Relay Services, 2026 年 10 月亦發布專題統計報告）以及無障礙契約與帳單格式。",
+                telecomImpact: "電信門市、客服管道、網站/App 與終端設備搭配方案須全面符合 EAA 與各國 NRA 細部無障礙合規檢核。"
+              },
+              {
+                id: "p4-1-2",
+                number: "4.1.2",
+                title: "啟動《服務品質（QoS）參數指引》檢討聲明",
+                docRef: "BEREC QoS Statement",
+                date: "2026-10-06",
+                badges: ["EndUser"],
+                content: "於 10 月 6 日發布官方聲明，正式啟動對現行 BEREC《詳細說明服務品質參數指引》之檢視，評估現有寬頻與語音品質測量及揭露指標是否足以反映 5G、光纖及新興衛星寬頻服務之真實用戶體驗（QoE）。",
+                telecomImpact: "未來電信業者對外揭露網路速度、延遲與故障修復時效之標準化呈現方式將面臨更新。"
+              }
+            ]
+          },
+          {
+            id: "p4-2",
+            number: "4.2",
+            tag: "EndUser",
+            title: "國際漫遊（RLAH）版圖擴張與歐盟境內通訊費率檢討",
+            summary: "落實烏克蘭與摩爾多瓦納入 RLAH 架構，並為 2027–2028 年歐盟境內通訊全面平價化預作準備。",
+            children: [
+              {
+                id: "p4-2-1",
+                number: "4.2.1",
+                title: "更新《漫遊指引》將烏克蘭與摩爾多瓦納入 RLAH（漫遊如在家）",
+                docRef: "Updated Roaming Guidelines",
+                date: "2026-03-20",
+                badges: ["EndUser"],
+                content: "BEREC 於 2026 年 3 月發布修訂版漫遊指引並啟動諮詢，將歐盟「漫遊如在家」（Roam Like at Home, RLAH）機制正式擴展至烏克蘭與摩爾多瓦；並於年內持續出版《第 32 期國際漫遊基準與透明度報告》（含西巴爾幹半島附件）。",
+                telecomImpact: "歐盟與烏/摩間電信批發漫遊結算上限與公平使用條款全面對齊，跨境人員流動之通訊成本大幅降低。"
+              },
+              {
+                id: "p4-2-2",
+                number: "4.2.2",
+                title: "對歐洲議會 ITRE 報告之漫遊意見與 2028 境內通訊平價準備",
+                docRef: "BEREC Views on ITRE Report",
+                date: "2026-11-04",
+                badges: ["EndUser"],
+                content: "2026 年 11 月 4 日 BEREC 就歐洲議會 ITRE 委員會草案中的漫遊議題提交官方意見，並展開《第 7 期歐盟境內通訊（Intra-EU Communications）基準報告》與意見徵集。依現行法規進程，執委會須於 2027 年 6 月 30 日前提交漫遊期中報告並檢視《開放網際網路規則》第 5a 條，最終目標於 2028 年 6 月徹底取消歐盟境內跨國通話/簡訊與國內資費之價差。",
+                telecomImpact: "電信業者需提前因應 2027 年漫遊規則檢討與 2028 年歐盟境內跨國通話完全比照國內資費之營收與反詐欺配套調整。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "p5",
+        number: "5",
+        icon: "🧭",
+        title: "BEREC 2026–2030 戰略治理與 2027 前瞻佈局",
+        summary: "確立新五年策略五大支柱，並透過 2026 年四大全會與《2027 工作計畫》無縫銜接未來數位網路轉型。",
+        children: [
+          {
+            id: "p5-1",
+            number: "5.1",
+            tag: "DNA",
+            title: "《2026–2030 策略》啟動與 2026 四大全會運作成果",
+            summary: "由斯洛維尼亞 AKOS 主席 Marko Mišmaš 領銜，整合三大舊策略打造單一監理路線圖。",
+            children: [
+              {
+                id: "p5-1-1",
+                number: "5.1.1",
+                title: "五大高階戰略優先事項與機構能力精進",
+                docRef: "BoR (25) 189 / WP 2026",
+                date: "2026-01-01",
+                badges: ["DNA"],
+                content: "《BEREC 2026–2030 策略》（BoR (25) 189）正式於 2026 年生效，整合過去的中期機構合作與國際合作策略，確立五大方向：(1) 促進全面連線與數位單一市場；(2) 支持競爭驅動且開放的數位生態系；(3) 賦權終端用戶；(4) 促成環境永續、安全且具韌性的數位基礎設施；(5) 強化 BEREC 組織能力與持續改善。",
+                telecomImpact: "監理焦點正式從傳統「純電信語音/寬頻接取」擴張至「雲端、AI、生態系開放與綠色低碳基礎設施」。"
+              },
+              {
+                id: "p5-1-2",
+                number: "5.1.2",
+                title: "第 66–69 次例行全會核心產出與主席交接",
+                docRef: "BoR Plenaries 2026",
+                date: "2026-12-04",
+                badges: ["DNA"],
+                content: "2026 年分別於 3 月（線上）、6 月（愛爾蘭都柏林）、10 月（克羅埃西亞杜布羅夫尼克）與 12 月（比利時安特衛普）召開四次管理委員會/監管委員會全會。除密集產出 DNA 評估、5G 切片指引與生成式 AI 報告外，11 月 10 日亦與歐洲議會 ITRE 委員會對話；12 月第 69 次全會完成工作計畫定案，準備將 2027 年輪值主席交棒予西班牙 CNMC 的 Alejandra de Iturriaga Gandini。",
+                telecomImpact: "展現高度透明化與利害關係人對話機制（含 3 月第 14 屆利害關係人論壇及 4 場公開簡報會），業者意見參與管道更為制度化。"
+              }
+            ]
+          },
+          {
+            id: "p5-2",
+            number: "5.2",
+            tag: "Data Act",
+            title: "《2027 年工作計畫》定案與跨年度關鍵監理銜接",
+            summary: "2026 年 12 月通過的 2027 工作計畫鎖定 DNA 立法支援、漫遊檢討、雲端轉換與 AI 超級工廠。",
+            children: [
+              {
+                id: "p5-2-1",
+                number: "5.2.1",
+                title: "DNA 立法協商支援與未來 ODN 治理轉型準備",
+                docRef: "BEREC WP 2027",
+                date: "2026-12-09",
+                badges: ["DNA"],
+                content: "第 69 次全會正式通過《BEREC 2027 年工作計畫》，核心任務為全力向歐洲議會與理事會提供《數位網路法》（DNA）審議期間的技術諮詢，並評估未來 BEREC 辦公室如何與擬議設立的「數位網路辦公室（ODN）」及「無線電頻譜政策機構（RSPB）」對接協調。",
+                telecomImpact: "2027 年將進入 DNA 實質立法談判深水區，電信公會與業者須密切追蹤一般授權單一護照、銅線退場與頻譜條文折衷方案。"
+              },
+              {
+                id: "p5-2-2",
+                number: "5.2.2",
+                title: "2027 年 Q1 即時落地項目：雲端轉換工作坊與 AI 超級工廠連線",
+                docRef: "WP 2027 Q1 Actions",
+                date: "2026-12-18",
+                badges: ["Data Act", "AI Act"],
+                content: "2027 年工作計畫特別納入公眾諮詢後新增的兩大專題研討會：(1) 創新服務對電子通訊網路之影響；(2) 「AI 超級工廠（AI Gigafactories）」所需之高規格連線基礎設施。同時於 2027 年 1 月 27 日召開《資料法》雲端轉換與互通性線上工作坊，並須於 2027 年 Q1 底前提交《漫遊規則》期中檢討與公平使用正式意見。",
+                telecomImpact: "電信業者迎來 AI 算力骨幹網路建設新商機，同時面臨雲端移轉零收費（2027/1/12 生效）及漫遊新規檢討的即時合規任務。"
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================
+    // 跨法規互動矩陣資料
+    // =========================================================
+    const MATRIX_DATA = [
+      {
+        law: "《人工智慧法》<br><strong>AI Act</strong>",
+        target: "AI 模型/系統提供者、部署者（含將 AI 導入客服與網維之電信商）",
+        dev2026: "2026/08/02 第 50 條透明度義務生效；AI Omnibus 簡化談判；檢視 AI 對資訊入口與環境資源之衝擊。",
+        berecRole: "發布《生成式 AI 對網路開放性影響報告草案》(BoR (26) 141) 及《永續 AI 綠色基礎設施報告草案》。",
+        impact: "防止將 AI 介面審查責任轉嫁電信傳輸層；要求關注 AI 爬蟲流量與算力/網路能耗揭露。",
+        jumpId: "p1-1"
+      },
+      {
+        law: "《數位市場法》<br><strong>DMA</strong>",
+        target: "指定守門人（Gatekeepers：超大型平台、作業系統、評估中之雲端巨頭）",
+        dev2026: "2026/04/28 執委會首次 DMA 檢討（聚焦 AI 與雲端）；2026/07/16 裁決 Google Android 開放 11 項 AI 互通功能。",
+        berecRole: "透過 DMA 高階工作小組（HLG）協助執法協調與審查 NI-ICS 即時通訊互通性參考要約（第 7 條）。",
+        impact: "保障電信業者在行動作業系統、AI 介面與即時通訊互通生態中的公平接取地位。",
+        jumpId: "p1-2"
+      },
+      {
+        law: "《數位服務法》<br><strong>DSA</strong>",
+        target: "中介服務、線上平台、超大型線上平台與搜尋引擎（VLOP/VLOSE）",
+        dev2026: "執委會加大系統性風險（第 34/35 條）執法力道；強化 AI 演算法與內容推薦多元性審查。",
+        berecRole: "部分 NRA 兼任國內 DSC 參與 EBDS；於 BoR (26) 141 主張善用 DSA 風險緩解機制治理生成式 AI 資訊集中。",
+        impact: "維持電信基礎傳輸的「單純管道」免責地位，避免內容審查與網路中立原則衝突。",
+        jumpId: "p1-3"
+      },
+      {
+        law: "《資料法》與《數位綜合法》<br><strong>Data Act / Omnibus</strong>",
+        target: "雲端/邊緣資料處理服務商、物聯網（IoT）製造與連網服務業者",
+        dev2026: "2026/09 理事會 Digital Omnibus 折衷案擬修正 Data Act 第 37 條；倒數銜接 2027/01/12 禁止雲端轉換費。",
+        berecRole: "提交 BoR (26) 23_1 及 23_2 意見書；預計獲正式賦予「雲端轉換與互通性」歐盟級協調機關地位。",
+        impact: "電信商兼營之雲端與邊緣業務須取消資料移出費（Egress Fees）並符合多雲互通標準。",
+        jumpId: "p1-4"
+      },
+      {
+        law: "《數位網路法》提案<br><strong>Digital Networks Act (DNA)</strong>",
+        target: "全歐電子通訊網路與服務提供者（含行動、固網、衛星及相關數位基礎設施）",
+        dev2026: "2026/01/21 執委會正式提案，擬將 EECC 等五大法規整併為單一規則，推動單一護照、無期限頻譜與 2035 銅線退場。",
+        berecRole: "發布初步評估 (BoR (26) 52) 及 19 份主題立場文件，針對執行法過多與機構改組提出技術修正建議。",
+        impact: "大幅降低跨國營運門檻、加速光纖替代銅線，並重塑頻譜授權與批發定價架構。",
+        jumpId: "p2-1"
+      },
+      {
+        law: "《開放網際網路規則》<br><strong>OIR / 5G 網路切片</strong>",
+        target: "網際網路接取服務提供者（ISP / MNO）與專屬服務提供者",
+        dev2026: "明確 5G 獨立組網（5G SA）、動態切片與標準化網路 API 之網中立合規界線。",
+        berecRole: "6 月提出草案 (BoR (26) 84)，12 月第 69 次全會正式通過終版指引 (BoR (26) 182) 與 7 大實務案例。",
+        impact: "為電信商商業化 B2B 垂直產業 5G 切片（遠端駕駛、醫療、直播）提供清晰安全港。",
+        jumpId: "p3-1"
+      },
+      {
+        law: "資安與韌性框架<br><strong>CSA 2 / NIS2 / CRA</strong>",
+        target: "關鍵電信基礎設施營運商、軟硬體與數位元件供應商",
+        dev2026: "2026/01 提出 CSA 2 與 NIS2 簡化案；2026/09/11 CRA 漏洞與事件通報生效；DNA 納入高風險供應商汰除。",
+        berecRole: "與 ENISA、Europol 協作，於 5 月召開打擊簡訊/語音釣魚跨國工作坊，並協調各資安法規介面。",
+        impact: "提高電信設備供應鏈汰換合規要求，強化跨國打詐與異常簡訊阻斷機制。",
+        jumpId: "p3-3"
+      }
+    ];
+
+    // =========================================================
+    // 2026 年度重要監理里程碑時間軸資料
+    // =========================================================
+    const TIMELINE_DATA = [
+      {
+        q: "Q1",
+        date: "2026 年 1 月 21 日",
+        title: "歐盟執委會正式發布《數位網路法》（DNA）立法提案",
+        desc: "擬廢止 EECC 並將五大電信法規整合為單一直接適用規則，引入單一護照一般授權、強制銅線退場、頻譜改革與 ODN 治理調整；同日公布《網路安全法 2》與 NIS2 簡化提案。"
+      },
+      {
+        q: "Q1",
+        date: "2026 年 3 月 10 日",
+        title: "BEREC 提交《數位適足性檢查》與《數位綜合法案》官方回應（BoR (26) 23_1 / 23_2）",
+        desc: "聚焦《資料法》（Data Act）雲端轉換與互通性條文，主張建立統一歐盟協調機制以避免分散執法造成監理落差。"
+      },
+      {
+        q: "Q1",
+        date: "2026 年 3 月 12 日 – 30 日",
+        title: "第 66 次 BEREC 全會、漫遊指引更新與 DNA 初步評估（BoR (26) 52）",
+        desc: "發布《虛擬世界與 Web 4.0》草案（BoR (26) 39）、將烏克蘭與摩爾多瓦納入 RLAH 漫遊指引諮詢，舉辦第 14 屆利害關係人論壇，並對 DNA 提案發表初步警示與技術評估。"
+      },
+      {
+        q: "Q2",
+        date: "2026 年 4 月 28 日",
+        title: "歐盟執委會發布首次《數位市場法》（DMA）法規檢討報告",
+        desc: "肯定現有守門人執法成效，並鎖定 AI 服務與雲端運算為下一階段重點，BEREC 透過 DMA HLG 持續深度參與。"
+      },
+      {
+        q: "Q2",
+        date: "2026 年 5 月 21 日",
+        title: "BEREC 舉辦「打擊電信詐欺」外部利害關係人工作坊",
+        desc: "聯合 ENISA、Europol 與電信業者針對簡訊釣魚（Smishing）、語音釣魚（Vishing）與號碼濫用研擬跨國技術與法制防線。"
+      },
+      {
+        q: "Q2",
+        date: "2026 年 6 月 2 日 – 23 日",
+        title: "第 67 次全會（都柏林）與 DNA 19 份主題立場文件發布",
+        desc: "通過《5G 網路切片進一步指引》草案（BoR (26) 84）及《地理測繪指引 2.0 版》；6 月密集出版 19 份 DNA 主題立場報告（涵蓋頻譜、號碼、韌性、一般授權與治理架構）。"
+      },
+      {
+        q: "Q3",
+        date: "2026 年 7 月 16 日",
+        title: "執委會依 DMA 第 8(2) 條要求 Google 開放 Android AI 互通性",
+        desc: "具體指定開放 11 項作業系統與 AI 服務相關功能予第三方開發者，影響行動生態與電信加值應用競爭環境。"
+      },
+      {
+        q: "Q3",
+        date: "2026 年 8 月 2 日",
+        title: "《AI Act》第 50 條透明度義務正式生效",
+        desc: "規範 AI 系統互動揭露與生成內容標示，為電信業導入客服/維運 AI 及 BEREC 評估生成式 AI 開放性提供重要法制基礎。"
+      },
+      {
+        q: "Q3",
+        date: "2026 年 9 月 3 日 – 11 日",
+        title: "理事會 Digital Omnibus 擬賦權 BEREC 協調雲端轉換；CRA 通報生效",
+        desc: "9/3 歐盟理事會折衷草案擬修正 Data Act 第 37(17) 條由 BEREC 協調雲端轉換執法；9/11《網路韌性法》（CRA）事件通報義務全面適用。"
+      },
+      {
+        q: "Q4",
+        date: "2026 年 10 月 1 日 – 7 日",
+        title: "第 68 次全會（杜布羅夫尼克）：生成式 AI 報告草案與 Web 4.0 定稿",
+        desc: "通過《生成式 AI 對網際網路開放性影響報告草案》（BoR (26) 141）、《Web 4.0 報告》終版（BoR (26) 130）、《歐洲電信實況調查》、國家補助網路報告草案與 QoS 指引檢討聲明。"
+      },
+      {
+        q: "Q4",
+        date: "2026 年 12 月 3 日 – 9 日",
+        title: "第 69 次全會（安特衛普）：5G 切片指引終版與 2027 工作計畫定案",
+        desc: "正式通過《5G 網路切片進一步指引》（BoR (26) 182）及《2027 工作計畫》；並針對《永續 AI 環境影響》、《SMP 公平合理定價》（BoR (26) 184）與《無障礙通訊實務》三大草案展開公眾諮詢。"
+      },
+      {
+        q: "2027",
+        date: "2027 年 1 月 – Q1（法制銜接）",
+        title: "歐盟禁止雲端轉換費生效 & BEREC 漫遊規則檢討意見",
+        desc: "2027/01/12《資料法》全面禁止雲端轉換/資料移出費；01/27 BEREC 召開雲端轉換工作坊；Q1 底前提交 2027 年《漫遊規則》期中檢討與境內平價通訊正式意見，並啟動 AI 超級工廠連線研究。"
+      }
+    ];
+
+    // =========================================================
+    // 狀態管理與渲染邏輯
+    // =========================================================
+    let currentTab = "hierarchy";
+    let currentLawFilter = "ALL";
+    let currentSearch = "";
+    let currentTimelineFilter = "ALL";
+
+    const sidebarNav = document.getElementById("sidebarNav");
+    const hierarchyContainer = document.getElementById("hierarchyContainer");
+    const emptyState = document.getElementById("emptyState");
+    const resultCounter = document.getElementById("resultCounter");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearch");
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function highlightText(text, query) {
+      if (!query) return text;
+      const regex = new RegExp(`(${escapeRegExp(query)})`, "gi");
+      return text.replace(regex, "<mark>$1</mark>");
+    }
+
+    function renderSidebar() {
+      let html = `<div class="nav-group-label">第一層與第二層目錄導覽</div>`;
+      REGULATORY_PILLARS.forEach((p) => {
+        html += `
+          <div class="nav-l1-item">
+            <button class="nav-l1-btn" onclick="jumpToSection('${p.id}')">
+              <span>${p.icon}</span>
+              <span>${p.number}. ${p.title.split("（")[0]}</span>
+            </button>
+            <div class="nav-l2-list">
+              ${p.children
+                .map(
+                  (l2) => `
+                <button class="nav-l2-btn" onclick="jumpToSection('${l2.id}')">
+                  ${l2.number} ${l2.title.split("（")[0]}
+                </button>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
+        `;
+      });
+      sidebarNav.innerHTML = html;
+    }
+
+    function matchesFilter(l3Item, l2Item, pItem) {
+      // Law pill filter
+      if (currentLawFilter !== "ALL") {
+        const hasBadge = l3Item.badges.includes(currentLawFilter) || l2Item.tag === currentLawFilter;
+        if (!hasBadge) return false;
+      }
+      // Search query filter
+      if (currentSearch.trim() !== "") {
+        const q = currentSearch.trim().toLowerCase();
+        const combined = [
+          pItem.title,
+          l2Item.title,
+          l2Item.summary,
+          l3Item.title,
+          l3Item.docRef,
+          l3Item.content,
+          l3Item.telecomImpact,
+          l3Item.badges.join(" ")
+        ]
+          .join(" ")
+          .toLowerCase();
+        return combined.includes(q);
+      }
+      return true;
+    }
+
+    function renderHierarchy(autoExpandMatches = false) {
+      let totalL3Shown = 0;
+      let html = "";
+      const isFiltering = currentLawFilter !== "ALL" || currentSearch.trim() !== "";
+
+      REGULATORY_PILLARS.forEach((p) => {
+        let l2Html = "";
+        let pMatchCount = 0;
+
+        p.children.forEach((l2) => {
+          const matchingL3 = l2.children.filter((l3) => matchesFilter(l3, l2, p));
+          if (matchingL3.length === 0) return;
+
+          pMatchCount += matchingL3.length;
+          totalL3Shown += matchingL3.length;
+
+          const l2CollapsedClass = !isFiltering && !autoExpandMatches ? "" : "";
+          l2Html += `
+            <div class="l2-card" id="sec-${l2.id}">
+              <div class="l2-header" onclick="toggleL2('${l2.id}')">
+                <div>
+                  <div class="l2-title">
+                    <span class="level-tag tag-l2">第二層 ${l2.number}</span>
+                    ${highlightText(l2.title, currentSearch)}
+                  </div>
+                  <div class="l2-summary">${highlightText(l2.summary, currentSearch)}</div>
+                </div>
+                <span class="chevron" id="chev-${l2.id}">▼</span>
+              </div>
+              <div class="l2-children ${l2CollapsedClass}" id="body-${l2.id}">
+                ${matchingL3
+                  .map(
+                    (l3) => `
+                  <div class="l3-item" id="sec-${l3.id}">
+                    <div class="l3-top">
+                      <div class="l3-title">
+                        <span class="level-tag tag-l3">第三層 ${l3.number}</span>
+                        ${highlightText(l3.title, currentSearch)}
+                      </div>
+                      <div class="l3-meta">
+                        <span class="badge badge-doc">📄 ${highlightText(l3.docRef, currentSearch)}</span>
+                        <span class="badge badge-date">📅 ${l3.date}</span>
+                        ${l3.badges.map((b) => `<span class="badge badge-law">${b}</span>`).join("")}
+                      </div>
+                    </div>
+                    <div class="l3-content">${highlightText(l3.content, currentSearch)}</div>
+                    <div class="l3-impact">
+                      <strong>⚡ 對電信業核心影響：</strong>${highlightText(l3.telecomImpact, currentSearch)}
+                    </div>
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
+            </div>
+          `;
+        });
+
+        if (pMatchCount > 0) {
+          html += `
+            <article class="pillar-section" id="sec-${p.id}">
+              <div class="l1-header" onclick="toggleL1('${p.id}')">
+                <div class="l1-title-wrap">
+                  <div class="l1-icon">${p.icon}</div>
+                  <div>
+                    <div class="l1-title">
+                      <span class="level-tag tag-l1">第一層 ${p.number}</span>
+                      ${highlightText(p.title, currentSearch)}
+                    </div>
+                    <div class="l1-desc">${highlightText(p.summary, currentSearch)}</div>
+                  </div>
+                </div>
+                <span class="chevron" id="chev-${p.id}">▼</span>
+              </div>
+              <div class="l1-body" id="body-${p.id}">
+                ${l2Html}
+              </div>
+            </article>
+          `;
+        }
+      });
+
+      hierarchyContainer.innerHTML = html;
+      emptyState.classList.toggle("hidden", totalL3Shown > 0);
+      resultCounter.textContent = `顯示 ${totalL3Shown} 項第三層細部監理條目`;
+    }
+
+    function renderMatrix() {
+      const tbody = document.getElementById("matrixBody");
+      tbody.innerHTML = MATRIX_DATA.map(
+        (row) => `
+        <tr>
+          <td>${row.law}</td>
+          <td>${row.target}</td>
+          <td>${row.dev2026}</td>
+          <td>${row.berecRole}</td>
+          <td>
+            <div style="margin-bottom: 6px;">${row.impact}</div>
+            <button class="jump-link" onclick="jumpToSection('${row.jumpId}')">前往深度解析 →</button>
+          </td>
+        </tr>
+      `
+      ).join("");
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById("timelineContainer");
+      const items = TIMELINE_DATA.filter((item) =>
+        currentTimelineFilter === "ALL" ? true : item.q === currentTimelineFilter
+      );
+      container.innerHTML = items
+        .map(
+          (item) => `
+        <div class="timeline-card">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">${item.date} · [${item.q === "2027" ? "2027 銜接" : "2026 " + item.q}]</div>
+          <div class="timeline-title">${item.title}</div>
+          <div class="timeline-desc">${item.desc}</div>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    // =========================================================
+    // 互動控制函式
+    // =========================================================
+    function toggleL1(id) {
+      const body = document.getElementById(`body-${id}`);
+      const chev = document.getElementById(`chev-${id}`);
+      if (!body) return;
+      body.classList.toggle("collapsed");
+      chev.classList.toggle("rotated");
+    }
+
+    function toggleL2(id) {
+      const body = document.getElementById(`body-${id}`);
+      const chev = document.getElementById(`chev-${id}`);
+      if (!body) return;
+      body.classList.toggle("collapsed");
+      chev.classList.toggle("rotated");
+    }
+
+    function setAllExpanded(expand) {
+      document.querySelectorAll(".l1-body, .l2-children").forEach((el) => {
+        el.classList.toggle("collapsed", !expand);
+      });
+      document.querySelectorAll(".chevron").forEach((ch) => {
+        ch.classList.toggle("rotated", !expand);
+      });
+    }
+
+    function switchTab(tabName) {
+      currentTab = tabName;
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.getElementById("tab-hierarchy").classList.toggle("hidden", tabName !== "hierarchy");
+      document.getElementById("tab-matrix").classList.toggle("hidden", tabName !== "matrix");
+      document.getElementById("tab-timeline").classList.toggle("hidden", tabName !== "timeline");
+    }
+
+    function jumpToSection(id) {
+      if (currentTab !== "hierarchy") {
+        switchTab("hierarchy");
+      }
+      // 重設篩選確保目標可見
+      if (currentLawFilter !== "ALL" || currentSearch !== "") {
+        currentLawFilter = "ALL";
+        currentSearch = "";
+        searchInput.value = "";
+        clearSearchBtn.style.display = "none";
+        document.querySelectorAll("#lawFilterPills .pill").forEach((p) => {
+          p.classList.toggle("active", p.dataset.filter === "ALL");
+        });
+        renderHierarchy();
+      }
+      // 確保目標節點與上層都展開
+      const el = document.getElementById(`sec-${id}`);
+      if (el) {
+        const parentL1 = el.closest(".pillar-section");
+        if (parentL1) {
+          const l1Id = parentL1.id.replace("sec-", "");
+          const l1Body = document.getElementById(`body-${l1Id}`);
+          const l1Chev = document.getElementById(`chev-${l1Id}`);
+          if (l1Body) l1Body.classList.remove("collapsed");
+          if (l1Chev) l1Chev.classList.remove("rotated");
+        }
+        const l2Body = document.getElementById(`body-${id}`);
+        const l2Chev = document.getElementById(`chev-${id}`);
+        if (l2Body) l2Body.classList.remove("collapsed");
+        if (l2Chev) l2Chev.classList.remove("rotated");
+
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      // 手機版自動收合側邊欄
+      document.getElementById("sidebar").classList.remove("open");
+    }
+
+    // Event Listeners
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll("#lawFilterPills .pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#lawFilterPills .pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        currentLawFilter = pill.dataset.filter;
+        renderHierarchy(true);
+      });
+    });
+
+    document.querySelectorAll("#timelineFilterPills .pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#timelineFilterPills .pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        currentTimelineFilter = pill.dataset.q;
+        renderTimeline();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      currentSearch = e.target.value;
+      clearSearchBtn.style.display = currentSearch ? "block" : "none";
+      if (currentTab !== "hierarchy") switchTab("hierarchy");
+      renderHierarchy(true);
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      currentSearch = "";
+      clearSearchBtn.style.display = "none";
+      renderHierarchy();
+    });
+
+    document.getElementById("expandAllBtn").addEventListener("click", () => {
+      if (currentTab !== "hierarchy") switchTab("hierarchy");
+      setAllExpanded(true);
+    });
+
+    document.getElementById("collapseAllBtn").addEventListener("click", () => {
+      if (currentTab !== "hierarchy") switchTab("hierarchy");
+      setAllExpanded(false);
+    });
+
+    document.getElementById("themeToggleBtn").addEventListener("click", (e) => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      e.target.textContent = isDark ? "🌙 深色模式" : "☀️ 淺色模式";
+    });
+
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      document.getElementById("sidebar").classList.toggle("open");
+    });
+
+    // Init
+    renderSidebar();
+    renderHierarchy();
+    renderMatrix();
+    renderTimeline();
+  </script>
+</body>
+</html>
